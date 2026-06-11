@@ -1,8 +1,12 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+
 
 export default function SectionCard({ title, levels, darkMode }) {
 
   const [hoveredLevel, setHoveredLevel] = useState(null);
+
+  const navigate = useNavigate();
 
   return (
     <section className="mb-16 flex flex-col items-center">
@@ -16,17 +20,17 @@ export default function SectionCard({ title, levels, darkMode }) {
         {levels.map((level, index) => (
 
           <div
-            key={level.number}
-            className="relative flex items-center"
+            key={level.id}
+            className="relative flex flex-col items-center"
           >
 
             <button
 
               onClick={() =>
                 setHoveredLevel(
-                    hoveredLevel === level.number
+                    hoveredLevel === level.id
                     ? null
-                    : level.number
+                    : level.id
                 )
             }
 
@@ -74,8 +78,24 @@ export default function SectionCard({ title, levels, darkMode }) {
               <div
                 className={`
                     absolute
-                    left-28
-                    w-72
+
+                   /* MOBILE */
+                    top-24
+                    left-1/2
+                    -translate-x-1/2
+
+                    w-[90vw]
+                    max-w-xs
+
+                    /* DESKTOP */
+                    md:top-1/2
+                    md:left-28
+                    md:translate-x-0
+                    md:-translate-y-1/2
+
+                    md:w-72
+                    md:max-w-none
+
                     rounded-2xl
                     overflow-hidden
                     shadow-xl
@@ -86,9 +106,9 @@ export default function SectionCard({ title, levels, darkMode }) {
                     ease-out
 
                     ${
-                    hoveredLevel === level.number
-                        ? "opacity-100 scale-100 translate-x-0"
-                        : "opacity-0 scale-95 translate-x-2 pointer-events-none"
+                    hoveredLevel === level.id
+                        ? "opacity-100 scale-100"
+                        : "opacity-0 scale-95 pointer-events-none"
                     }
 
                     ${
@@ -130,6 +150,10 @@ export default function SectionCard({ title, levels, darkMode }) {
                 >
                   {level.description}
                     <button
+
+                        onClick={() =>
+                            navigate(`/nivel/${level.id}`)
+                        }
                         className="
                           mt-4
                           w-full
@@ -153,8 +177,8 @@ export default function SectionCard({ title, levels, darkMode }) {
                           active:border-b-2
                         "
                     >
-    Iniciar
-  </button>
+                        Iniciar
+                    </button>
                 </div>
 
               </div>

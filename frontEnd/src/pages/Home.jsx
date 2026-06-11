@@ -13,18 +13,21 @@ export default function Home({
       title: "🥗 Introdução à Nutrição",
       levels: [
         {
+            id: 1,
             number: 1,
             completed: true,
             title: "Carboidratos",
             description: "Os carboidratos são a principal fonte de energia do corpo."
         },
         {
+            id: 2,
             number: 2,
             completed: true,
             title: "Proteínas",
             description: "As proteínas ajudam na construção e manutenção dos músculos."
         },
         {
+            id: 3,
             number: 3,
             completed: false,
             title: "Lipídios",
@@ -35,26 +38,80 @@ export default function Home({
     {
       title: "🍎 Alimentação Saudável",
       levels: [
-        { number: 1, completed: false }, 
-        { number: 2, completed: false },
-        { number: 3, completed: false }
-      ]
+        {
+            id: 4,
+            number: 1,
+            completed: false,
+            title: "Carboidratos",
+            description: "Os carboidratos são a principal fonte de energia do corpo."
+        },
+        {
+            id: 5,
+            number: 2,
+            completed: false,
+            title: "Proteínas",
+            description: "As proteínas ajudam na construção e manutenção dos músculos."
+        },
+        {
+            id: 6,
+            number: 3,
+            completed: false,
+            title: "Lipídios",
+            description: "Os lipídios fornecem energia e participam de diversas funções do organismo."
+        }
+     ]
     },
     {
       title: "💧 Hidratação",
       levels: [
-        { number: 1, completed: false },
-        { number: 2, completed: false },
-        { number: 3, completed: false }
-      ]
+        {
+            id: 7,
+            number: 1,
+            completed: false,
+            title: "Carboidratos",
+            description: "Os carboidratos são a principal fonte de energia do corpo."
+        },
+        {
+            id: 8,
+            number: 2,
+            completed: false,
+            title: "Proteínas",
+            description: "As proteínas ajudam na construção e manutenção dos músculos."
+        },
+        {
+            id: 9,
+            number: 3,
+            completed: false,
+            title: "Lipídios",
+            description: "Os lipídios fornecem energia e participam de diversas funções do organismo."
+        }
+     ]
     },
     {
       title: "🏃 Hábitos Saudáveis",
       levels: [
-        { number: 1, completed: false },
-        { number: 2, completed: false },
-        { number: 3, completed: false }
-      ]
+        {
+            id: 10,
+            number: 1,
+            completed: false,
+            title: "Carboidratos",
+            description: "Os carboidratos são a principal fonte de energia do corpo."
+        },
+        {
+            id: 11,
+            number: 2,
+            completed: false,
+            title: "Proteínas",
+            description: "As proteínas ajudam na construção e manutenção dos músculos."
+        },
+        {
+            id: 12,
+            number: 3,
+            completed: false,
+            title: "Lipídios",
+            description: "Os lipídios fornecem energia e participam de diversas funções do organismo."
+        }
+     ]
     }
   ];
 

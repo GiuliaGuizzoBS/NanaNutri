@@ -1,16 +1,36 @@
 import { useState } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
 import Home from "./pages/Home";
+import Level from "./pages/Level";
 
 function App() {
 
-  // true = modo escuro
   const [darkMode, setDarkMode] = useState(true);
 
   return (
-    <Home
-      darkMode={darkMode}
-      setDarkMode={setDarkMode}
-    />
+    <BrowserRouter>
+
+      <Routes>
+
+        <Route
+          path="/"
+          element={
+            <Home
+              darkMode={darkMode}
+              setDarkMode={setDarkMode}
+            />
+          }
+        />
+
+        <Route
+          path="/nivel/:id"
+          element={<Level />}
+        />
+
+      </Routes>
+
+    </BrowserRouter>
   );
 }
 

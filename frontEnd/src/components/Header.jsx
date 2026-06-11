@@ -1,3 +1,5 @@
+import NanaNutriLogo from "../assets/NanaNutriLogo.png";
+
 export default function Header({
   darkMode,
   setDarkMode
@@ -25,9 +27,11 @@ export default function Header({
 
         <div className="flex items-center gap-2">
 
-          <span className="text-3xl">
-            🍌
-          </span>
+          <img
+            src={NanaNutriLogo}
+            alt="Logo NanaNutri"
+            className="w-12 h-12 object-contain"
+          />
 
           <div>
 
