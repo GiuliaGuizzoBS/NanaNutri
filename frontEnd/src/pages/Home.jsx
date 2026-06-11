@@ -12,10 +12,25 @@ export default function Home({
     {
       title: "🥗 Introdução à Nutrição",
       levels: [
-      { number: 1, completed: true }, //depois o true e false virá do banco de dados, indicando o progresso do usuário
-      { number: 2, completed: true },
-      { number: 3, completed: false }
-      ]
+        {
+            number: 1,
+            completed: true,
+            title: "Carboidratos",
+            description: "Os carboidratos são a principal fonte de energia do corpo."
+        },
+        {
+            number: 2,
+            completed: true,
+            title: "Proteínas",
+            description: "As proteínas ajudam na construção e manutenção dos músculos."
+        },
+        {
+            number: 3,
+            completed: false,
+            title: "Lipídios",
+            description: "Os lipídios fornecem energia e participam de diversas funções do organismo."
+        }
+     ]
     },
     {
       title: "🍎 Alimentação Saudável",
@@ -68,6 +83,7 @@ export default function Home({
                 key={section.title}
                 title={section.title}
                 levels={section.levels}
+                darkMode={darkMode}
             />
         ))}
     </main>
