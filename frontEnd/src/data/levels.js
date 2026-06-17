@@ -1,7 +1,7 @@
 export const learningSections = [
   {
     id: "secao-1",
-    title: "Primeiros passos na alimentação",
+    title: "🌱 Primeiros passos na alimentação",
     description:
       "Aprenda o que é comer bem, conheça os grupos de alimentos e descubra como montar um prato equilibrado.",
     phases: [
@@ -9,7 +9,7 @@ export const learningSections = [
         id: "fase-1",
         sectionId: "secao-1",
         order: 1,
-        title: "O que é alimentação saudável?",
+        title: "🍽️ O que é alimentação saudável?",
         shortDescription:
           "Entenda que alimentação saudável é equilíbrio, variedade e boas escolhas no dia a dia.",
         score: 100,
@@ -172,7 +172,7 @@ export const learningSections = [
         id: "fase-2",
         sectionId: "secao-1",
         order: 2,
-        title: "Grupos alimentares",
+        title: "🧺 Grupos alimentares",
         shortDescription:
           "Conheça os grupos de alimentos e entenda como cada um ajuda o corpo.",
         score: 100,
@@ -306,7 +306,7 @@ export const learningSections = [
         id: "fase-3",
         sectionId: "secao-1",
         order: 3,
-        title: "Montando um prato equilibrado",
+        title: "🥗 Montando um prato equilibrado",
         shortDescription:
           "Aprenda a montar um prato colorido e completo usando alimentos do dia a dia.",
         score: 100,
@@ -446,7 +446,7 @@ export const learningSections = [
   },
   {
     id: "secao-2",
-    title: "Nutrientes que dão força ao corpo",
+    title: "💪 Nutrientes que dão força ao corpo",
     description:
       "Descubra para que servem carboidratos, proteínas, vitaminas, minerais e fibras.",
     phases: [
@@ -454,7 +454,7 @@ export const learningSections = [
         id: "fase-4",
         sectionId: "secao-2",
         order: 4,
-        title: "Carboidratos: energia para o dia",
+        title: "⚡ Carboidratos: energia para o dia",
         shortDescription:
           "Entenda por que os carboidratos não são vilões e como eles dão energia.",
         score: 100,
@@ -592,7 +592,7 @@ export const learningSections = [
         id: "fase-5",
         sectionId: "secao-2",
         order: 5,
-        title: "Proteínas: construção e crescimento",
+        title: "💪 Proteínas: construção e crescimento",
         shortDescription:
           "Veja como as proteínas ajudam músculos, crescimento e recuperação do corpo.",
         score: 100,
@@ -733,7 +733,7 @@ export const learningSections = [
         id: "fase-6",
         sectionId: "secao-2",
         order: 6,
-        title: "Vitaminas, minerais e fibras",
+        title: "🌈 Vitaminas, minerais e fibras",
         shortDescription:
           "Conheça nutrientes que regulam o corpo e ajudam na proteção da saúde.",
         score: 100,
@@ -880,7 +880,7 @@ export const learningSections = [
   },
   {
     id: "secao-3",
-    title: "Hábitos saudáveis no dia a dia",
+    title: "⭐ Hábitos saudáveis no dia a dia",
     description:
       "Aprenda sobre hidratação, ultraprocessados, açúcar, sal, lanches e rotina.",
     phases: [
@@ -888,7 +888,7 @@ export const learningSections = [
         id: "fase-7",
         sectionId: "secao-3",
         order: 7,
-        title: "Hidratação: a importância da água",
+        title: "💧 Hidratação: a importância da água",
         shortDescription:
           "Descubra por que beber água ajuda no corpo, na atenção e na disposição.",
         score: 100,
@@ -1025,7 +1025,7 @@ export const learningSections = [
         id: "fase-8",
         sectionId: "secao-3",
         order: 8,
-        title: "Açúcar, sal e ultraprocessados",
+        title: "🧂 Açúcar, sal e ultraprocessados",
         shortDescription:
           "Aprenda a reconhecer alimentos ultraprocessados e fazer escolhas mais conscientes.",
         score: 100,
@@ -1167,7 +1167,7 @@ export const learningSections = [
         id: "fase-9",
         sectionId: "secao-3",
         order: 9,
-        title: "Lanches inteligentes e rotina saudável",
+        title: "🎒 Lanches inteligentes e rotina saudável",
         shortDescription:
           "Aprenda opções simples de lanche e como organizar melhor a rotina alimentar.",
         score: 100,

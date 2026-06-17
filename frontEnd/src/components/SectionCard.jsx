@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { useAccessibility } from "../context/useAccessibility";
@@ -22,9 +22,34 @@ const stateText = {
 };
 
 export default function SectionCard({ title, description, levels, onBlockedLevel }) {
+  const levelRefs = useRef({});
   const [activeLevel, setActiveLevel] = useState(null);
   const navigate = useNavigate();
   const { styles } = useAccessibility();
+
+  useEffect(() => {
+    function handlePointerDown(event) {
+      const activeElement = levelRefs.current[activeLevel];
+
+      if (activeElement && !activeElement.contains(event.target)) {
+        setActiveLevel(null);
+      }
+    }
+
+    function handleKeyDown(event) {
+      if (event.key === "Escape") {
+        setActiveLevel(null);
+      }
+    }
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [activeLevel]);
 
   function getStateClass(status) {
     if (status === "completed") {
@@ -51,12 +76,19 @@ export default function SectionCard({ title, description, levels, onBlockedLevel
           const disabled = level.status === "locked";
 
           return (
-            <div key={level.id} className="relative flex flex-col items-center">
+            <div
+              key={level.id}
+              ref={(element) => {
+                levelRefs.current[level.id] = element;
+              }}
+              className="relative flex flex-col items-center"
+            >
               <button
                 type="button"
                 aria-label={`Fase ${level.number}: ${level.title}. ${visual.label}.`}
                 onClick={() => {
                   if (disabled) {
+                    setActiveLevel(null);
                     onBlockedLevel(level);
                     return;
                   }
@@ -70,21 +102,14 @@ export default function SectionCard({ title, description, levels, onBlockedLevel
                   ${getStateClass(level.status)}
                 `}
               >
-                <span aria-hidden="true" className="text-2xl font-black leading-none">
+                <span aria-hidden="true" className="text-4xl font-black leading-none">
                   {visual.icon}
-                </span>
-                <span className="mt-1 text-xs font-black uppercase leading-none">
-                  F{level.number}
                 </span>
               </button>
 
-              <span className={`mt-2 rounded-full border px-3 py-1 text-xs font-black ${styles.subtlePanel} ${styles.border}`}>
-                {visual.label}
-              </span>
-
               <div
                 className={`
-                  absolute left-1/2 top-32 z-50 w-[90vw] max-w-xs -translate-x-1/2 overflow-hidden
+                  absolute left-1/2 top-28 z-50 w-[90vw] max-w-xs -translate-x-1/2 overflow-hidden
                   rounded-2xl border shadow-xl transition-all duration-300 ease-out md:left-32 md:top-1/2
                   md:w-72 md:max-w-none md:translate-x-0 md:-translate-y-1/2
                   ${activeLevel === level.id ? "scale-100 opacity-100" : "pointer-events-none scale-95 opacity-0"}
@@ -92,12 +117,7 @@ export default function SectionCard({ title, description, levels, onBlockedLevel
                 `}
               >
                 <div className={`px-4 py-3 font-bold ${styles.subtlePanel}`}>
-                  <div className="flex items-center justify-between gap-3">
-                    <span>Fase {level.number}: {level.title}</span>
-                    <span className="shrink-0 rounded-full border px-2 py-1 text-[11px] font-black">
-                      {visual.label}
-                    </span>
-                  </div>
+                  Fase {level.number}: {level.title}
                 </div>
 
                 <div className={`px-4 py-3 text-sm ${styles.panel}`}>

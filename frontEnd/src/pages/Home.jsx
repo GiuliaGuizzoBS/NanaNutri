@@ -52,8 +52,16 @@ export default function Home() {
         )}
 
         {blockedMessage && (
-          <div className={`mb-6 w-full rounded-xl border p-3 text-sm font-bold ${styles.warning}`}>
-            {blockedMessage}
+          <div className={`mb-6 flex w-full items-start justify-between gap-3 rounded-xl border p-3 text-sm font-bold ${styles.warning}`}>
+            <span>{blockedMessage}</span>
+            <button
+              type="button"
+              aria-label="Fechar mensagem"
+              onClick={() => setBlockedMessage("")}
+              className={`shrink-0 rounded-lg px-2 py-0.5 text-base leading-none ${styles.focus}`}
+            >
+              ×
+            </button>
           </div>
         )}
 
