@@ -1,5 +1,5 @@
-import { levels } from "../data/levels";
 import { useAccessibility } from "../context/useAccessibility";
+import { levels } from "../data/levels";
 
 export default function ProgressBar({ completedLevelIds }) {
   const { styles } = useAccessibility();

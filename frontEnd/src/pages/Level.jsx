@@ -3,7 +3,6 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 
 import Footer from "../components/Footer";
 import Header from "../components/Header";
-import Navbar from "../components/Navbar";
 import { useAccessibility } from "../context/useAccessibility";
 import { useUser } from "../context/useUser";
 import { findLevelById, getLevelStatus } from "../data/levels";
@@ -30,13 +29,12 @@ export default function Level() {
         <main className="mx-auto max-w-md px-4 py-8">
           <div className={`rounded-2xl border ${styles.border} ${styles.panel} p-5`}>
             <h1 className="text-2xl font-black">Nível não encontrado</h1>
-            <Link className={`mt-4 inline-block font-bold ${styles.focus}`} to="/">
+            <Link className={`mt-4 inline-block font-bold ${styles.focus}`} to="/trilha">
               Voltar para a trilha
             </Link>
           </div>
         </main>
         <Footer />
-        <Navbar />
       </div>
     );
   }
@@ -84,7 +82,7 @@ export default function Level() {
             </p>
             <button
               type="button"
-              onClick={() => navigate("/")}
+              onClick={() => navigate("/trilha")}
               className={`mt-5 rounded-xl border-b-4 px-5 py-3 font-black ${styles.primary} ${styles.focus}`}
             >
               Voltar para a trilha
@@ -92,7 +90,6 @@ export default function Level() {
           </div>
         </main>
         <Footer />
-        <Navbar />
       </div>
     );
   }
@@ -183,7 +180,7 @@ export default function Level() {
             </button>
             <button
               type="button"
-              onClick={() => navigate("/")}
+              onClick={() => navigate("/trilha")}
               className={`rounded-xl px-5 py-3 font-black ${styles.button} ${styles.focus}`}
             >
               Voltar à trilha
@@ -193,7 +190,6 @@ export default function Level() {
       </main>
 
       <Footer />
-      <Navbar />
     </div>
   );
 }

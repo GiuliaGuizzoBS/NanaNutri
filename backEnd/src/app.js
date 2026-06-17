@@ -1,7 +1,6 @@
 import express from "express";
 import cors from "cors";
 
-import "./config/env.js";
 import { routes } from "./routes/index.js";
 import { errorHandler } from "./middlewares/errorHandler.js";
 import { notFound } from "./middlewares/notFound.js";

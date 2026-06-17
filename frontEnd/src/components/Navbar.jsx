@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useAccessibility } from "../context/useAccessibility";
 
 const links = [
-  { to: "/", label: "Trilha" },
+  { to: "/trilha", label: "Trilha" },
   { to: "/ranking", label: "Ranking" }
 ];
 
@@ -12,8 +12,8 @@ export default function Navbar() {
   const { styles } = useAccessibility();
 
   return (
-    <nav className={`border-t ${styles.border} ${styles.header}`}>
-      <div className="mx-auto flex max-w-md items-center justify-around px-4 py-3">
+    <nav className={`border-t ${styles.border}`}>
+      <div className="mx-auto flex max-w-md items-center justify-center gap-3 px-4 py-3">
         {links.map((link) => {
           const active = location.pathname === link.to;
 

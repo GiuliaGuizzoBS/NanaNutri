@@ -10,7 +10,20 @@ for (const variable of requiredVariables) {
   }
 }
 
+function parsePort(value) {
+  const port = Number(value || 3333);
+
+  if (!Number.isInteger(port) || port <= 0) {
+    return 3333;
+  }
+
+  return port;
+}
+
+const PORT = parsePort(process.env.PORT);
+
 export const env = {
-  port: Number(process.env.PORT || 3333),
+  PORT,
+  port: PORT,
   databaseUrl: process.env.DATABASE_URL
 };

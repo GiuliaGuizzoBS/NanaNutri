@@ -242,6 +242,9 @@ export function UserProvider({ children }) {
     localStorage.removeItem(PROGRESS_STORAGE_KEY);
     setUser(null);
     setProgress([]);
+    setLoading(false);
+    setApiAvailable(true);
+    setApiMessage("");
   }
 
   const value = {

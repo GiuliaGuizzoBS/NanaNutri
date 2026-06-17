@@ -16,6 +16,25 @@ function normalizarNome(nome) {
   return typeof nome === "string" ? nome.trim() : "";
 }
 
+function criarChaveNome(nome) {
+  return normalizarNome(nome)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, " ")
+    .toLowerCase();
+}
+
+async function buscarUsuarioPorNomeEquivalente(nome) {
+  const chaveNome = criarChaveNome(nome);
+  const usuarios = await prisma.usuario.findMany({
+    orderBy: {
+      createdAt: "asc"
+    }
+  });
+
+  return usuarios.find((usuario) => criarChaveNome(usuario.nome) === chaveNome);
+}
+
 export async function criarOuBuscarUsuario({ nome }) {
   const nomeNormalizado = normalizarNome(nome);
 
@@ -27,9 +46,7 @@ export async function criarOuBuscarUsuario({ nome }) {
     throw new AppError("Nome do usuario deve ter no minimo 2 caracteres", 400);
   }
 
-  const usuarioExistente = await prisma.usuario.findUnique({
-    where: { nome: nomeNormalizado }
-  });
+  const usuarioExistente = await buscarUsuarioPorNomeEquivalente(nomeNormalizado);
 
   if (usuarioExistente) {
     return usuarioExistente;
@@ -46,9 +63,7 @@ export async function criarOuBuscarUsuario({ nome }) {
       error instanceof Prisma.PrismaClientKnownRequestError &&
       error.code === "P2002"
     ) {
-      return prisma.usuario.findUnique({
-        where: { nome: nomeNormalizado }
-      });
+      return buscarUsuarioPorNomeEquivalente(nomeNormalizado);
     }
 
     throw error;

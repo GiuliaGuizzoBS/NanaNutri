@@ -1,6 +1,5 @@
 import Footer from "../components/Footer";
 import Header from "../components/Header";
-import Navbar from "../components/Navbar";
 import RankingPodium from "../components/RankingPodium";
 import { useAccessibility } from "../context/useAccessibility";
 
@@ -14,7 +13,6 @@ export default function Ranking() {
         <RankingPodium />
       </main>
       <Footer />
-      <Navbar />
     </div>
   );
 }
