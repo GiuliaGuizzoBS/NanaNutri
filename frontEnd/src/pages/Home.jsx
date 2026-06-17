@@ -7,18 +7,22 @@ import RankingPodium from "../components/RankingPodium";
 import SectionCard from "../components/SectionCard";
 import { useAccessibility } from "../context/useAccessibility";
 import { useUser } from "../context/useUser";
-import { getLevelStatus, sections } from "../data/levels";
+import { getLevelStatus, learningSections } from "../data/levels";
 
 export default function Home() {
   const { styles } = useAccessibility();
   const { completedLevelIds, apiAvailable, apiMessage } = useUser();
   const [blockedMessage, setBlockedMessage] = useState("");
 
-  const sectionsWithStatus = sections.map((section) => ({
+  const sectionsWithStatus = learningSections.map((section) => ({
     ...section,
-    levels: section.levels.map((level) => ({
-      ...level,
-      status: getLevelStatus(level.id, completedLevelIds)
+    levels: section.phases.map((phase) => ({
+      ...phase,
+      number: phase.order,
+      section: section.title,
+      description: phase.shortDescription,
+      content: phase.summary.quick,
+      status: getLevelStatus(phase.id, completedLevelIds)
     }))
   }));
 

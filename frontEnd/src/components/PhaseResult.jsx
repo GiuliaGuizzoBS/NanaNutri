@@ -18,6 +18,9 @@ export default function PhaseResult({
         ⭐ Fase concluída
       </p>
       <h1 className="mt-4 text-3xl font-black">Mandou bem!</h1>
+      <p className={`mt-2 text-sm leading-relaxed ${styles.muted}`}>
+        Você concluiu a fase, somou pontos e está pronto para continuar a trilha.
+      </p>
       <div className={`mt-5 grid gap-2 rounded-2xl border ${styles.border} ${styles.subtlePanel} p-4 text-sm`}>
         <p><strong>Acertos:</strong> {correctCount}</p>
         <p><strong>Erros:</strong> {wrongCount}</p>

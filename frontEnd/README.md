@@ -75,6 +75,8 @@ O NanaNutri agora possui:
 - 9 fases no total.
 - 10 perguntas por fase.
 - 90 perguntas educativas.
+- Perguntas fáceis, médias e difíceis em cada fase.
+- Perguntas e alternativas embaralhadas a cada tentativa.
 
 Cada fase começa com uma introdução e um resumo educativo. O usuário pode escolher estudar o resumo completo ou começar direto as perguntas.
 
@@ -84,6 +86,7 @@ Cada fase começa com 3 bananas de vida.
 
 - Cada erro remove 1 banana.
 - Ao perder as 3 bananas, a fase termina em derrota.
+- Ao perder a fase, o jogador precisa tentar novamente.
 - A próxima fase só desbloqueia quando a fase atual é concluída.
 - Ao concluir uma fase, o app mostra acertos, erros, tempo total e pontuação.
 
