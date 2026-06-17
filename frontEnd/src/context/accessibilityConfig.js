@@ -1,10 +1,10 @@
 export const accessibilityThemes = [
   { value: "light", label: "Claro" },
   { value: "dark", label: "Escuro" },
-  { value: "protanopia", label: "Protanopia" },
-  { value: "deuteranopia", label: "Deuteranopia" },
-  { value: "tritanopia", label: "Tritanopia" },
-  { value: "achromatopsia", label: "Acromatopsia" }
+  { value: "protanopia", label: "Daltonismo: Protanopia" },
+  { value: "deuteranopia", label: "Daltonismo: Deuteranopia" },
+  { value: "tritanopia", label: "Daltonismo: Tritanopia" },
+  { value: "achromatopsia", label: "Alto contraste / Tons de cinza" }
 ];
 
 export const themeStyles = {
@@ -15,7 +15,18 @@ export const themeStyles = {
     subtlePanel: "bg-zinc-100 text-zinc-800",
     muted: "text-zinc-600",
     border: "border-zinc-300",
-    button: "bg-zinc-200 text-zinc-900"
+    button: "bg-zinc-200 text-zinc-900",
+    primary: "bg-emerald-600 text-white border-emerald-800",
+    primarySoft: "bg-emerald-50 text-emerald-950 border-emerald-500",
+    accent: "bg-sky-600 text-white border-sky-800",
+    warning: "bg-amber-100 text-amber-950 border-amber-500",
+    success: "bg-emerald-100 text-emerald-950 border-emerald-500",
+    danger: "bg-rose-100 text-rose-950 border-rose-500",
+    completed: "bg-emerald-600 text-white border-emerald-900 ring-2 ring-emerald-200",
+    available: "bg-sky-600 text-white border-sky-900 ring-2 ring-sky-200",
+    locked: "bg-zinc-500 text-white border-zinc-800 ring-2 ring-zinc-300",
+    progress: "bg-emerald-600",
+    focus: "focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
   },
   dark: {
     page: "bg-zinc-950 text-zinc-100",
@@ -24,7 +35,18 @@ export const themeStyles = {
     subtlePanel: "bg-zinc-900 text-zinc-200",
     muted: "text-zinc-400",
     border: "border-zinc-800",
-    button: "bg-zinc-800 text-zinc-100"
+    button: "bg-zinc-800 text-zinc-100",
+    primary: "bg-emerald-500 text-zinc-950 border-emerald-800",
+    primarySoft: "bg-emerald-500/15 text-emerald-100 border-emerald-500",
+    accent: "bg-sky-500 text-zinc-950 border-sky-800",
+    warning: "bg-amber-400/20 text-amber-100 border-amber-400",
+    success: "bg-emerald-400/20 text-emerald-100 border-emerald-400",
+    danger: "bg-rose-400/20 text-rose-100 border-rose-400",
+    completed: "bg-emerald-500 text-zinc-950 border-emerald-800 ring-2 ring-emerald-200",
+    available: "bg-sky-500 text-zinc-950 border-sky-800 ring-2 ring-sky-200",
+    locked: "bg-zinc-600 text-white border-zinc-900 ring-2 ring-zinc-300",
+    progress: "bg-emerald-500",
+    focus: "focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
   },
   protanopia: {
     page: "bg-slate-950 text-slate-100",
@@ -33,7 +55,18 @@ export const themeStyles = {
     subtlePanel: "bg-slate-900 text-slate-200",
     muted: "text-slate-300",
     border: "border-slate-700",
-    button: "bg-blue-700 text-white"
+    button: "bg-blue-700 text-white",
+    primary: "bg-blue-500 text-white border-blue-900",
+    primarySoft: "bg-blue-500/20 text-blue-50 border-blue-300",
+    accent: "bg-cyan-500 text-slate-950 border-cyan-900",
+    warning: "bg-yellow-300 text-slate-950 border-yellow-700",
+    success: "bg-blue-500/20 text-blue-50 border-blue-300",
+    danger: "bg-yellow-300/25 text-yellow-50 border-yellow-300",
+    completed: "bg-blue-500 text-white border-blue-900 ring-2 ring-white",
+    available: "bg-cyan-500 text-slate-950 border-cyan-900 ring-2 ring-cyan-100",
+    locked: "bg-slate-600 text-white border-slate-950 ring-2 ring-slate-200",
+    progress: "bg-blue-500",
+    focus: "focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-cyan-200"
   },
   deuteranopia: {
     page: "bg-neutral-950 text-neutral-100",
@@ -42,7 +75,18 @@ export const themeStyles = {
     subtlePanel: "bg-neutral-900 text-neutral-200",
     muted: "text-neutral-300",
     border: "border-neutral-700",
-    button: "bg-blue-700 text-white"
+    button: "bg-blue-700 text-white",
+    primary: "bg-blue-500 text-white border-blue-900",
+    primarySoft: "bg-blue-500/20 text-blue-50 border-blue-300",
+    accent: "bg-violet-500 text-white border-violet-900",
+    warning: "bg-yellow-300 text-neutral-950 border-yellow-700",
+    success: "bg-blue-500/20 text-blue-50 border-blue-300",
+    danger: "bg-yellow-300/25 text-yellow-50 border-yellow-300",
+    completed: "bg-blue-500 text-white border-blue-900 ring-2 ring-white",
+    available: "bg-violet-500 text-white border-violet-900 ring-2 ring-violet-100",
+    locked: "bg-neutral-600 text-white border-neutral-950 ring-2 ring-neutral-200",
+    progress: "bg-blue-500",
+    focus: "focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-violet-200"
   },
   tritanopia: {
     page: "bg-stone-950 text-stone-100",
@@ -51,7 +95,18 @@ export const themeStyles = {
     subtlePanel: "bg-stone-900 text-stone-200",
     muted: "text-stone-300",
     border: "border-stone-700",
-    button: "bg-emerald-700 text-white"
+    button: "bg-emerald-700 text-white",
+    primary: "bg-rose-500 text-white border-rose-900",
+    primarySoft: "bg-rose-500/20 text-rose-50 border-rose-300",
+    accent: "bg-orange-400 text-stone-950 border-orange-900",
+    warning: "bg-orange-300 text-stone-950 border-orange-800",
+    success: "bg-rose-500/20 text-rose-50 border-rose-300",
+    danger: "bg-orange-300/25 text-orange-50 border-orange-300",
+    completed: "bg-rose-500 text-white border-rose-900 ring-2 ring-white",
+    available: "bg-orange-400 text-stone-950 border-orange-900 ring-2 ring-orange-100",
+    locked: "bg-stone-600 text-white border-stone-950 ring-2 ring-stone-200",
+    progress: "bg-rose-500",
+    focus: "focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-orange-200"
   },
   achromatopsia: {
     page: "bg-black text-white",
@@ -60,6 +115,17 @@ export const themeStyles = {
     subtlePanel: "bg-neutral-950 text-neutral-100",
     muted: "text-neutral-300",
     border: "border-neutral-600",
-    button: "bg-white text-black"
+    button: "bg-white text-black",
+    primary: "bg-white text-black border-neutral-400",
+    primarySoft: "bg-neutral-200 text-black border-white",
+    accent: "bg-neutral-300 text-black border-white",
+    warning: "bg-neutral-300 text-black border-white",
+    success: "bg-white text-black border-white",
+    danger: "bg-neutral-300 text-black border-white",
+    completed: "bg-white text-black border-neutral-400 ring-2 ring-white",
+    available: "bg-neutral-300 text-black border-white ring-2 ring-white",
+    locked: "bg-neutral-700 text-white border-neutral-300 ring-2 ring-neutral-100",
+    progress: "bg-white",
+    focus: "focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-white"
   }
 };

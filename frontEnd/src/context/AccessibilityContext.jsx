@@ -7,7 +7,8 @@ const STORAGE_KEY = "nananutri-theme";
 
 export function AccessibilityProvider({ children }) {
   const [theme, setThemeState] = useState(() => {
-    return localStorage.getItem(STORAGE_KEY) || "dark";
+    const storedTheme = localStorage.getItem(STORAGE_KEY) || "dark";
+    return themeStyles[storedTheme] ? storedTheme : "dark";
   });
 
   const setTheme = useCallback((nextTheme) => {

@@ -28,7 +28,7 @@ export default function Home() {
       <Header />
 
       <main className="mx-auto flex max-w-md flex-col items-center px-4 py-8">
-        <div className={`mb-8 w-full rounded-2xl border ${styles.border} ${styles.panel} p-4 shadow-lg`}>
+        <div className={`mb-6 w-full rounded-2xl border ${styles.border} ${styles.panel} p-4 shadow-lg`}>
           <h1 className="text-2xl font-black">Trilha NanaNutri</h1>
           <p className={`mt-1 text-sm ${styles.muted}`}>
             Complete os níveis em sequência e ganhe pontos aprendendo nutrição.
@@ -38,14 +38,21 @@ export default function Home() {
           </div>
         </div>
 
+        <section className={`mb-6 w-full rounded-2xl border ${styles.border} ${styles.subtlePanel} p-4`}>
+          <h2 className="text-sm font-black">Acessibilidade visual</h2>
+          <p className={`mt-1 text-sm leading-relaxed ${styles.muted}`}>
+            O NanaNutri possui modos visuais para melhorar a experiência de pessoas com diferentes percepções de cor.
+          </p>
+        </section>
+
         {!apiAvailable && apiMessage && (
-          <div className="mb-6 w-full rounded-xl bg-yellow-500/15 p-3 text-sm font-bold text-yellow-300">
+          <div className={`mb-6 w-full rounded-xl border p-3 text-sm font-bold ${styles.warning}`}>
             {apiMessage}
           </div>
         )}
 
         {blockedMessage && (
-          <div className="mb-6 w-full rounded-xl bg-blue-500/15 p-3 text-sm font-bold text-blue-300">
+          <div className={`mb-6 w-full rounded-xl border p-3 text-sm font-bold ${styles.warning}`}>
             {blockedMessage}
           </div>
         )}

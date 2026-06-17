@@ -29,3 +29,7 @@ button {
 button:disabled {
   cursor: not-allowed;
 }
+
+html[data-theme="achromatopsia"] {
+  filter: grayscale(1);
+}

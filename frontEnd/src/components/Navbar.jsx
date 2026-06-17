@@ -22,7 +22,7 @@ export default function Navbar() {
               key={link.to}
               to={link.to}
               className={`rounded-xl px-4 py-2 text-sm font-black transition ${
-                active ? "bg-green-500 text-white" : styles.muted
+                active ? styles.primary : styles.muted
               }`}
             >
               {link.label}

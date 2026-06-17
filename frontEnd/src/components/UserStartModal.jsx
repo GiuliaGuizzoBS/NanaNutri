@@ -54,17 +54,17 @@ export default function UserStartModal() {
           value={name}
           onChange={(event) => setName(event.target.value)}
           autoFocus
-          className="mt-2 w-full rounded-xl border border-zinc-300 bg-white px-4 py-3 text-zinc-900 outline-none focus:border-green-500 focus:ring-2 focus:ring-green-300"
+          className={`mt-2 w-full rounded-xl border px-4 py-3 outline-none ${styles.subtlePanel} ${styles.border} ${styles.focus}`}
           placeholder="Samuel"
         />
 
-        {error && <p className="mt-3 text-sm font-bold text-red-400">{error}</p>}
+        {error && <p className={`mt-3 rounded-xl border p-3 text-sm font-bold ${styles.danger}`}>{error}</p>}
         {apiMessage && <p className={`mt-3 text-sm ${styles.muted}`}>{apiMessage}</p>}
 
         <button
           type="submit"
           disabled={submitting}
-          className="mt-6 w-full rounded-xl border-b-4 border-green-700 bg-green-500 py-3 font-black text-white transition hover:brightness-110 active:translate-y-1 active:border-b-2 disabled:cursor-wait disabled:opacity-70"
+          className={`mt-6 w-full rounded-xl border-b-4 py-3 font-black transition hover:brightness-110 active:translate-y-1 active:border-b-2 disabled:cursor-wait disabled:opacity-70 ${styles.primary} ${styles.focus}`}
         >
           {submitting ? "Entrando..." : "Começar trilha"}
         </button>

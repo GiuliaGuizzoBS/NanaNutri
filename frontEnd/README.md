@@ -77,4 +77,20 @@ http://localhost:5173
 - Conclusão de nível integrada ao backend.
 - Atualização de pontuação e progresso.
 - Ranking/pódio com os 10 melhores usuários.
-- Temas de acessibilidade: claro, escuro, protanopia, deuteranopia, tritanopia e acromatopsia.
+
+## Acessibilidade visual
+
+O NanaNutri possui modos visuais para melhorar a experiência de pessoas com diferentes percepções de cor.
+
+Modos disponíveis:
+
+- Claro
+- Escuro
+- Daltonismo: Protanopia
+- Daltonismo: Deuteranopia
+- Daltonismo: Tritanopia
+- Alto contraste / Tons de cinza
+
+A escolha fica salva no `localStorage`. Quando há usuário criado e a API está disponível, a preferência também é sincronizada no backend pelo campo `temaAcessibilidade`.
+
+Os estados da trilha não dependem apenas de cor: os níveis exibem ícones, labels e textos como `Concluído`, `Disponível` e `Bloqueado`.

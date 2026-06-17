@@ -10,7 +10,7 @@ export default function Header() {
 
   return (
     <header className={`sticky top-0 z-50 border-b transition-colors duration-500 ${styles.header}`}>
-      <div className="mx-auto flex max-w-md items-center justify-between gap-3 px-4 py-4">
+      <div className="mx-auto flex max-w-md flex-wrap items-center justify-between gap-3 px-4 py-4">
         <div className="flex items-center gap-2">
           <img
             src={NanaNutriLogo}
@@ -24,7 +24,7 @@ export default function Header() {
               {user ? `Olá, ${user.nome}` : "Aprenda nutrição brincando"}
             </p>
             {user && (
-              <p className="text-xs font-bold text-green-400">
+              <p className={`mt-1 inline-flex rounded-full border px-2 py-0.5 text-xs font-black ${styles.primarySoft}`}>
                 {user.pontuacaoTotal || 0} pontos
               </p>
             )}
@@ -37,7 +37,7 @@ export default function Header() {
             type="button"
             aria-label="Alternar tema claro e escuro"
             onClick={() => setTheme(isDark ? "light" : "dark")}
-            className={`h-10 w-10 rounded-full text-lg font-black transition-all ${styles.button}`}
+            className={`h-10 w-10 rounded-full text-lg font-black transition-all ${styles.button} ${styles.focus}`}
           >
             {isDark ? "☀" : "☾"}
           </button>

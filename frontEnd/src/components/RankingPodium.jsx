@@ -17,7 +17,7 @@ export default function RankingPodium({ compact = false }) {
         setRanking(data);
         setError("");
       } catch {
-        setError("Ranking online indisponível no momento.");
+        setError("Ranking online indisponível no momento. Confira se o backend está rodando.");
       } finally {
         setLoading(false);
       }
@@ -38,7 +38,7 @@ export default function RankingPodium({ compact = false }) {
         {compact && (
           <Link
             to="/ranking"
-            className="rounded-xl bg-green-500 px-3 py-2 text-xs font-black text-white"
+            className={`rounded-xl border px-3 py-2 text-xs font-black ${styles.primary} ${styles.focus}`}
           >
             Ver ranking
           </Link>
@@ -46,7 +46,7 @@ export default function RankingPodium({ compact = false }) {
       </div>
 
       {loading && <p className={`text-sm ${styles.muted}`}>Carregando ranking...</p>}
-      {error && <p className="rounded-xl bg-yellow-500/15 p-3 text-sm font-bold text-yellow-300">{error}</p>}
+      {error && <p className={`rounded-xl border p-3 text-sm font-bold ${styles.warning}`}>{error}</p>}
 
       {!loading && !error && ranking.length === 0 && (
         <p className={`text-sm ${styles.muted}`}>Conclua níveis para aparecer aqui.</p>
@@ -58,10 +58,12 @@ export default function RankingPodium({ compact = false }) {
             <div
               key={user.id}
               className={`rounded-xl border ${styles.border} p-3 text-center ${
-                index === 0 ? "min-h-32 bg-green-500 text-white" : "min-h-24 bg-zinc-700/30"
+                index === 0 ? `min-h-32 ${styles.primary}` : `min-h-24 ${styles.subtlePanel}`
               }`}
             >
-              <p className="text-xl font-black">{index + 1}</p>
+              <p className="text-xl font-black" aria-label={`${index + 1}º lugar`}>
+                {index === 0 ? "1º" : index === 1 ? "2º" : "3º"}
+              </p>
               <p className="truncate text-sm font-bold">{user.nome}</p>
               <p className="text-xs font-bold">{user.pontuacaoTotal} pts</p>
             </div>
@@ -74,7 +76,7 @@ export default function RankingPodium({ compact = false }) {
           {ranking.map((user, index) => (
             <li
               key={user.id}
-              className={`flex items-center justify-between rounded-xl ${styles.subtlePanel} px-3 py-2 text-sm`}
+              className={`flex items-center justify-between rounded-xl border ${styles.border} ${styles.subtlePanel} px-3 py-2 text-sm`}
             >
               <span className="font-bold">
                 {index + 1}. {user.nome}

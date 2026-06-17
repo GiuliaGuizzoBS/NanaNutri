@@ -1,6 +1,8 @@
 import { levels } from "../data/levels";
+import { useAccessibility } from "../context/useAccessibility";
 
 export default function ProgressBar({ completedLevelIds }) {
+  const { styles } = useAccessibility();
   const completed = completedLevelIds.length;
   const percent = Math.round((completed / levels.length) * 100);
 
@@ -12,10 +14,11 @@ export default function ProgressBar({ completedLevelIds }) {
           {completed}/{levels.length}
         </span>
       </div>
-      <div className="h-4 overflow-hidden rounded-full bg-zinc-700/40">
+      <div className={`h-4 overflow-hidden rounded-full border ${styles.border} bg-black/20`}>
         <div
-          className="h-full rounded-full bg-green-500 transition-all duration-500"
+          className={`h-full rounded-full ${styles.progress} transition-all duration-500`}
           style={{ width: `${percent}%` }}
+          aria-label={`${percent}% da trilha concluída`}
         />
       </div>
     </div>

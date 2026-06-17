@@ -30,7 +30,7 @@ export default function Level() {
         <main className="mx-auto max-w-md px-4 py-8">
           <div className={`rounded-2xl border ${styles.border} ${styles.panel} p-5`}>
             <h1 className="text-2xl font-black">Nível não encontrado</h1>
-            <Link className="mt-4 inline-block font-bold text-green-400" to="/">
+            <Link className={`mt-4 inline-block font-bold ${styles.focus}`} to="/">
               Voltar para a trilha
             </Link>
           </div>
@@ -43,6 +43,7 @@ export default function Level() {
 
   const answered = selectedAnswer !== null;
   const correct = selectedAnswer === level.correctAnswer;
+  const completed = status === "completed";
 
   async function handleConclusion() {
     if (!answered || !user) {
@@ -60,7 +61,7 @@ export default function Level() {
 
       setFinishMessage(
         result.pontuacaoSomada > 0
-          ? `Nível concluído! Você ganhou ${result.pontuacaoSomada} pontos.`
+          ? `Nível concluído! Você ganhou ${result.pontuacaoSomada} pontos e liberou a próxima fase.`
           : "Nível já concluído anteriormente. Sua pontuação foi preservada."
       );
     } finally {
@@ -74,15 +75,17 @@ export default function Level() {
         <Header />
         <main className="mx-auto max-w-md px-4 py-8">
           <div className={`rounded-2xl border ${styles.border} ${styles.panel} p-5 shadow-lg`}>
-            <p className="text-sm font-black text-yellow-300">Nível bloqueado</p>
-            <h1 className="mt-2 text-2xl font-black">{level.title}</h1>
+            <p className={`inline-flex rounded-full border px-3 py-1 text-sm font-black ${styles.locked}`}>
+              🔒 Bloqueado
+            </p>
+            <h1 className="mt-3 text-2xl font-black">{level.title}</h1>
             <p className={`mt-2 ${styles.muted}`}>
               Conclua o nível anterior para liberar esta fase.
             </p>
             <button
               type="button"
               onClick={() => navigate("/")}
-              className="mt-5 rounded-xl border-b-4 border-green-700 bg-green-500 px-5 py-3 font-black text-white"
+              className={`mt-5 rounded-xl border-b-4 px-5 py-3 font-black ${styles.primary} ${styles.focus}`}
             >
               Voltar para a trilha
             </button>
@@ -100,13 +103,19 @@ export default function Level() {
 
       <main className="mx-auto max-w-md px-4 py-8">
         <div className={`rounded-2xl border ${styles.border} ${styles.panel} p-5 shadow-lg`}>
-          <p className="text-sm font-black text-green-400">
-            Nível {level.number} · {level.score} pontos
-          </p>
-          <h1 className="mt-2 text-3xl font-black">{level.title}</h1>
+          <div className="flex flex-wrap items-center gap-2">
+            <p className={`rounded-full border px-3 py-1 text-sm font-black ${completed ? styles.completed : styles.available}`}>
+              {completed ? "✓ Concluído" : "▶ Disponível"}
+            </p>
+            <p className={`rounded-full border px-3 py-1 text-sm font-black ${styles.subtlePanel} ${styles.border}`}>
+              Nível {level.number} · {level.score} pontos
+            </p>
+          </div>
+
+          <h1 className="mt-4 text-3xl font-black">{level.title}</h1>
           <p className={`mt-2 ${styles.muted}`}>{level.description}</p>
 
-          <div className={`mt-6 rounded-2xl ${styles.subtlePanel} p-4`}>
+          <div className={`mt-6 rounded-2xl border ${styles.border} ${styles.subtlePanel} p-4`}>
             <h2 className="font-black">Conteúdo rápido</h2>
             <p className="mt-2 text-sm leading-relaxed">{level.content}</p>
           </div>
@@ -124,17 +133,26 @@ export default function Level() {
                     key={alternative}
                     type="button"
                     onClick={() => setSelectedAnswer(index)}
-                    className={`rounded-xl border px-4 py-3 text-left font-bold transition ${
+                    className={`rounded-xl border px-4 py-3 text-left font-bold transition ${styles.focus} ${
                       showCorrect
-                        ? "border-green-500 bg-green-500 text-white"
+                        ? styles.success
                         : showWrong
-                          ? "border-red-500 bg-red-500 text-white"
+                          ? styles.danger
                           : selected
-                            ? "border-yellow-400 bg-yellow-400 text-zinc-950"
+                            ? styles.warning
                             : `${styles.border} ${styles.subtlePanel}`
                     }`}
                   >
-                    {alternative}
+                    <span className="flex items-start gap-3">
+                      <span aria-hidden="true" className="font-black">
+                        {showCorrect ? "✓" : showWrong ? "!" : selected ? "●" : "○"}
+                      </span>
+                      <span>
+                        <span>{alternative}</span>
+                        {showCorrect && <span className="mt-1 block text-xs uppercase">Resposta correta</span>}
+                        {showWrong && <span className="mt-1 block text-xs uppercase">Resposta escolhida</span>}
+                      </span>
+                    </span>
                   </button>
                 );
               })}
@@ -142,18 +160,14 @@ export default function Level() {
           </div>
 
           {answered && (
-            <div
-              className={`mt-5 rounded-xl p-4 text-sm font-bold ${
-                correct ? "bg-green-500/15 text-green-300" : "bg-red-500/15 text-red-300"
-              }`}
-            >
+            <div className={`mt-5 rounded-xl border p-4 text-sm font-bold ${correct ? styles.success : styles.danger}`}>
               <p>{correct ? "Resposta correta!" : "Ainda não foi dessa vez."}</p>
               <p className="mt-2 font-normal">{level.explanation}</p>
             </div>
           )}
 
           {finishMessage && (
-            <div className="mt-5 rounded-xl bg-blue-500/15 p-4 text-sm font-bold text-blue-300">
+            <div className={`mt-5 rounded-xl border p-4 text-sm font-bold ${styles.primarySoft}`}>
               {finishMessage}
             </div>
           )}
@@ -163,14 +177,14 @@ export default function Level() {
               type="button"
               disabled={!answered || !user || saving}
               onClick={handleConclusion}
-              className="rounded-xl border-b-4 border-green-700 bg-green-500 py-3 font-black text-white transition hover:brightness-110 active:translate-y-1 active:border-b-2 disabled:cursor-not-allowed disabled:opacity-50"
+              className={`rounded-xl border-b-4 py-3 font-black transition hover:brightness-110 active:translate-y-1 active:border-b-2 disabled:cursor-not-allowed disabled:opacity-50 ${styles.primary} ${styles.focus}`}
             >
               {saving ? "Salvando..." : "Concluir nível"}
             </button>
             <button
               type="button"
               onClick={() => navigate("/")}
-              className={`rounded-xl px-5 py-3 font-black ${styles.button}`}
+              className={`rounded-xl px-5 py-3 font-black ${styles.button} ${styles.focus}`}
             >
               Voltar à trilha
             </button>

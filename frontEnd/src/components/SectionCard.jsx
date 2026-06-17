@@ -3,71 +3,117 @@ import { useNavigate } from "react-router-dom";
 
 import { useAccessibility } from "../context/useAccessibility";
 
+const stateText = {
+  completed: {
+    icon: "✓",
+    label: "Concluído",
+    action: "Revisar"
+  },
+  unlocked: {
+    icon: "▶",
+    label: "Disponível",
+    action: "Iniciar"
+  },
+  locked: {
+    icon: "🔒",
+    label: "Bloqueado",
+    action: "Bloqueado"
+  }
+};
+
 export default function SectionCard({ title, levels, onBlockedLevel }) {
   const [activeLevel, setActiveLevel] = useState(null);
   const navigate = useNavigate();
   const { styles } = useAccessibility();
 
+  function getStateClass(status) {
+    if (status === "completed") {
+      return styles.completed;
+    }
+
+    if (status === "locked") {
+      return styles.locked;
+    }
+
+    return styles.available;
+  }
+
   return (
     <section className="mb-16 flex flex-col items-center">
       <h2 className="mb-8 text-center text-xl font-bold">{title}</h2>
 
-      <div className="flex flex-col items-center gap-4">
-        {levels.map((level, index) => (
-          <div key={level.id} className="relative flex flex-col items-center">
-            <button
-              type="button"
-              onClick={() => {
-                if (level.status === "locked") {
-                  onBlockedLevel(level);
-                  return;
-                }
+      <div className="flex flex-col items-center gap-6">
+        {levels.map((level, index) => {
+          const visual = stateText[level.status] || stateText.unlocked;
+          const disabled = level.status === "locked";
 
-                setActiveLevel(activeLevel === level.id ? null : level.id);
-              }}
-              className={`
-                h-20 w-20 rounded-full border-b-8 text-2xl font-bold text-white shadow-lg
-                transition-all duration-150 hover:brightness-110 active:translate-y-2 active:border-b-2
-                ${index % 3 === 0 ? "-translate-x-6" : index % 3 === 1 ? "translate-x-6" : ""}
-                ${
-                  level.status === "completed"
-                    ? "border-green-700 bg-green-500"
-                    : level.status === "locked"
-                      ? "border-zinc-700 bg-zinc-500 opacity-70"
-                      : "border-yellow-600 bg-yellow-400"
-                }
-              `}
-            >
-              {level.status === "completed" ? "✓" : level.status === "locked" ? "!" : level.number}
-            </button>
+          return (
+            <div key={level.id} className="relative flex flex-col items-center">
+              <button
+                type="button"
+                aria-label={`Nível ${level.number}: ${level.title}. ${visual.label}.`}
+                onClick={() => {
+                  if (disabled) {
+                    onBlockedLevel(level);
+                    return;
+                  }
 
-            <div
-              className={`
-                absolute left-1/2 top-24 z-50 w-[90vw] max-w-xs -translate-x-1/2 overflow-hidden
-                rounded-2xl shadow-xl transition-all duration-300 ease-out md:left-28 md:top-1/2
-                md:w-72 md:max-w-none md:translate-x-0 md:-translate-y-1/2
-                ${activeLevel === level.id ? "scale-100 opacity-100" : "pointer-events-none scale-95 opacity-0"}
-                ${styles.panel}
-              `}
-            >
-              <div className={`px-4 py-2 font-bold ${styles.subtlePanel}`}>
-                Nível {level.number}: {level.title}
-              </div>
+                  setActiveLevel(activeLevel === level.id ? null : level.id);
+                }}
+                className={`
+                  flex h-24 w-24 flex-col items-center justify-center rounded-full border-b-8 text-center shadow-lg
+                  transition-all duration-150 hover:brightness-110 active:translate-y-2 active:border-b-2 ${styles.focus}
+                  ${index % 3 === 0 ? "-translate-x-7" : index % 3 === 1 ? "translate-x-7" : ""}
+                  ${getStateClass(level.status)}
+                `}
+              >
+                <span aria-hidden="true" className="text-2xl font-black leading-none">
+                  {visual.icon}
+                </span>
+                <span className="mt-1 text-xs font-black uppercase leading-none">
+                  {level.status === "completed" ? "OK" : `N${level.number}`}
+                </span>
+              </button>
 
-              <div className={`px-4 py-3 text-sm ${styles.panel}`}>
-                <p>{level.description}</p>
-                <p className="mt-2 font-bold text-green-400">{level.score} pontos</p>
-                <button
-                  type="button"
-                  onClick={() => navigate(`/nivel/${level.id}`)}
-                  className="mt-4 w-full rounded-xl border-b-4 border-green-700 bg-green-500 py-2 font-bold text-white transition-all duration-150 hover:brightness-110 active:translate-y-1 active:border-b-2"
-                >
-                  Iniciar
-                </button>
+              <span
+                className={`mt-2 rounded-full border px-3 py-1 text-xs font-black ${styles.subtlePanel} ${styles.border}`}
+              >
+                {visual.label}
+              </span>
+
+              <div
+                className={`
+                  absolute left-1/2 top-32 z-50 w-[90vw] max-w-xs -translate-x-1/2 overflow-hidden
+                  rounded-2xl border shadow-xl transition-all duration-300 ease-out md:left-32 md:top-1/2
+                  md:w-72 md:max-w-none md:translate-x-0 md:-translate-y-1/2
+                  ${activeLevel === level.id ? "scale-100 opacity-100" : "pointer-events-none scale-95 opacity-0"}
+                  ${styles.panel} ${styles.border}
+                `}
+              >
+                <div className={`px-4 py-3 font-bold ${styles.subtlePanel}`}>
+                  <div className="flex items-center justify-between gap-3">
+                    <span>Nível {level.number}: {level.title}</span>
+                    <span className="shrink-0 rounded-full border px-2 py-1 text-[11px] font-black">
+                      {visual.label}
+                    </span>
+                  </div>
+                </div>
+
+                <div className={`px-4 py-3 text-sm ${styles.panel}`}>
+                  <p>{level.description}</p>
+                  <p className="mt-2 font-bold">{level.score} pontos</p>
+                  <button
+                    type="button"
+                    onClick={() => navigate(`/nivel/${level.id}`)}
+                    className={`mt-4 w-full rounded-xl border-b-4 px-4 py-2 font-black transition-all duration-150 hover:brightness-110 active:translate-y-1 active:border-b-2 ${styles.primary} ${styles.focus}`}
+                  >
+                    {visual.action}
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </section>
   );
