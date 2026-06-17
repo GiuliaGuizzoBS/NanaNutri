@@ -1,36 +1,26 @@
-import { useState } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 
+import UserStartModal from "./components/UserStartModal";
+import { AccessibilityProvider } from "./context/AccessibilityContext";
+import { UserProvider } from "./context/UserContext";
 import Home from "./pages/Home";
 import Level from "./pages/Level";
+import Ranking from "./pages/Ranking";
 
 function App() {
-
-  const [darkMode, setDarkMode] = useState(true);
-
   return (
-    <BrowserRouter>
-
-      <Routes>
-
-        <Route
-          path="/"
-          element={
-            <Home
-              darkMode={darkMode}
-              setDarkMode={setDarkMode}
-            />
-          }
-        />
-
-        <Route
-          path="/nivel/:id"
-          element={<Level />}
-        />
-
-      </Routes>
-
-    </BrowserRouter>
+    <AccessibilityProvider>
+      <UserProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/nivel/:id" element={<Level />} />
+            <Route path="/ranking" element={<Ranking />} />
+          </Routes>
+          <UserStartModal />
+        </BrowserRouter>
+      </UserProvider>
+    </AccessibilityProvider>
   );
 }
 

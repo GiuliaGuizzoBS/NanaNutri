@@ -1,84 +1,48 @@
 import NanaNutriLogo from "../assets/NanaNutriLogo.png";
+import { useAccessibility } from "../context/useAccessibility";
+import { useUser } from "../context/useUser";
+import AccessibilityMenu from "./AccessibilityMenu";
 
-export default function Header({
-  darkMode,
-  setDarkMode
-}) {
+export default function Header() {
+  const { theme, setTheme, styles } = useAccessibility();
+  const { user } = useUser();
+  const isDark = theme !== "light";
 
   return (
-    <header
-      className={`
-        sticky
-        top-0
-        z-50
-        border-b
-        transition-colors
-        duration-500
-
-        ${
-          darkMode
-            ? "bg-zinc-900 border-zinc-800"
-            : "bg-white border-zinc-300"
-        }
-      `}
-    >
-
-      <div className="max-w-md mx-auto px-4 py-4 flex items-center justify-between">
-
+    <header className={`sticky top-0 z-50 border-b transition-colors duration-500 ${styles.header}`}>
+      <div className="mx-auto flex max-w-md items-center justify-between gap-3 px-4 py-4">
         <div className="flex items-center gap-2">
-
           <img
             src={NanaNutriLogo}
             alt="Logo NanaNutri"
-            className="w-12 h-12 object-contain"
+            className="h-12 w-12 object-contain"
           />
 
           <div>
-
-            <h1 className="font-bold text-xl">
-              NanaNutri
-            </h1>
-
-            <p
-              className={
-                darkMode
-                  ? "text-zinc-400 text-xs"
-                  : "text-zinc-600 text-xs"
-              }
-            >
-              Aprenda nutrição brincando
+            <h1 className="text-xl font-bold">NanaNutri</h1>
+            <p className={`text-xs ${styles.muted}`}>
+              {user ? `Olá, ${user.nome}` : "Aprenda nutrição brincando"}
             </p>
-
+            {user && (
+              <p className="text-xs font-bold text-green-400">
+                {user.pontuacaoTotal || 0} pontos
+              </p>
+            )}
           </div>
-
         </div>
 
-        <button
-
-          onClick={() =>
-            setDarkMode(!darkMode)
-          }
-
-          className={`
-            w-10
-            h-10
-            rounded-full
-            transition-all
-
-            ${
-              darkMode
-                ? "bg-zinc-800"
-                : "bg-zinc-200"
-            }
-          `}
-        >
-
-          {darkMode ? "☀️" : "🌙"}
-
-        </button>
-
+        <div className="flex items-center gap-2">
+          <AccessibilityMenu />
+          <button
+            type="button"
+            aria-label="Alternar tema claro e escuro"
+            onClick={() => setTheme(isDark ? "light" : "dark")}
+            className={`h-10 w-10 rounded-full text-lg font-black transition-all ${styles.button}`}
+          >
+            {isDark ? "☀" : "☾"}
+          </button>
+        </div>
       </div>
-
     </header>
   );
 }

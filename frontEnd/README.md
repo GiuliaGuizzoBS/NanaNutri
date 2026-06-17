@@ -1,16 +1,80 @@
-# React + Vite
+# NanaNutri Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend do NanaNutri, um software educacional gamificado sobre nutrição com trilha de níveis inspirada no fluxo do Duolingo.
 
-Currently, two official plugins are available:
+## Tecnologias
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React
+- Vite
+- Tailwind CSS
+- React Router DOM
+- Axios
 
-## React Compiler
+## Instalar dependências
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+```
 
-## Expanding the ESLint configuration
+## Configurar ambiente
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Crie o arquivo `.env` a partir do exemplo:
+
+```bash
+cp .env.example .env
+```
+
+No Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Valor padrão:
+
+```env
+VITE_API_URL=http://localhost:3333/api
+```
+
+## Rodar o backend
+
+O frontend consome a API do NanaNutri. Na pasta `backEnd`, suba o banco e o servidor:
+
+```bash
+docker compose up -d
+npm run prisma:migrate
+npm start
+```
+
+Se a API estiver indisponível, o app mantém uma sessão local para testes, mas ranking e sincronização online dependem do backend.
+
+## Iniciar o frontend
+
+```bash
+npm run dev
+```
+
+URL padrão do Vite:
+
+```text
+http://localhost:5173
+```
+
+## Scripts
+
+- `npm run dev`: inicia o servidor de desenvolvimento.
+- `npm run build`: gera a versão de produção.
+- `npm run lint`: executa ESLint.
+- `npm run preview`: serve o build localmente.
+
+## Fluxo implementado
+
+- Criação simples de usuário pelo nome.
+- Persistência do usuário no `localStorage`.
+- Trilha com 8 níveis de nutrição.
+- Desbloqueio sequencial dos níveis.
+- Página de nível com conteúdo, pergunta, alternativas e feedback.
+- Conclusão de nível integrada ao backend.
+- Atualização de pontuação e progresso.
+- Ranking/pódio com os 10 melhores usuários.
+- Temas de acessibilidade: claro, escuro, protanopia, deuteranopia, tritanopia e acromatopsia.
