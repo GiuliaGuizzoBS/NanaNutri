@@ -14,6 +14,7 @@ import QuestionFeedback from "../components/QuestionFeedback";
 import { useAccessibility } from "../context/useAccessibility";
 import { useUser } from "../context/useUser";
 import { findLevelById, getLevelStatus, getNextLevel } from "../data/levels";
+import { shuffleArray } from "../utils/shuffleArray";
 
 function formatElapsedTime(startedAt, finishedAt) {
   if (!startedAt || !finishedAt) {
@@ -34,6 +35,7 @@ export default function Level() {
   const { completedLevelIds, concludeLevel } = useUser();
   const [phaseState, setPhaseState] = useState("intro");
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [questions, setQuestions] = useState([]);
   const [selectedOption, setSelectedOption] = useState("");
   const [isCorrect, setIsCorrect] = useState(false);
   const [correctCount, setCorrectCount] = useState(0);
@@ -52,7 +54,8 @@ export default function Level() {
     [level, completedLevelIds]
   );
   const nextLevel = level ? getNextLevel(level.id) : null;
-  const question = level?.questions[currentQuestionIndex];
+  const question = questions[currentQuestionIndex];
+  const totalQuestions = questions.length || level?.questions.length || 0;
   const elapsedTime = formatElapsedTime(startedAt, finishedAt);
 
   if (!level) {
@@ -73,6 +76,14 @@ export default function Level() {
   }
 
   function startQuestions() {
+    const shuffledQuestions = shuffleArray(
+      level.questions.map((phaseQuestion) => ({
+        ...phaseQuestion,
+        options: shuffleArray(phaseQuestion.options)
+      }))
+    );
+
+    setQuestions(shuffledQuestions);
     setPhaseState("playing");
     setStartedAt(Date.now());
     setFinishedAt(null);
@@ -139,8 +150,8 @@ export default function Level() {
       return;
     }
 
-    if (currentQuestionIndex + 1 >= level.questions.length) {
-      finishPhase(correctCount, wrongCount);
+    if (currentQuestionIndex + 1 >= questions.length) {
+      finishPhase(correctCount);
       return;
     }
 
@@ -208,8 +219,8 @@ export default function Level() {
                 </div>
               </div>
               <PhaseProgressBar
-                current={Math.min(currentQuestionIndex + 1, level.questions.length)}
-                total={level.questions.length}
+                current={Math.min(currentQuestionIndex + 1, totalQuestions)}
+                total={totalQuestions}
               />
             </div>
 
@@ -247,6 +258,7 @@ export default function Level() {
           <PhaseFailed
             correctCount={correctCount}
             wrongCount={wrongCount}
+            onRetry={startQuestions}
             onHome={() => navigate("/trilha")}
           />
         )}
