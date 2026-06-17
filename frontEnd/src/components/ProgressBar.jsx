@@ -3,7 +3,8 @@ import { levels } from "../data/levels";
 
 export default function ProgressBar({ completedLevelIds }) {
   const { styles } = useAccessibility();
-  const completed = completedLevelIds.length;
+  const completedSet = new Set(completedLevelIds);
+  const completed = levels.filter((level) => completedSet.has(level.id)).length;
   const percent = Math.round((completed / levels.length) * 100);
 
   return (

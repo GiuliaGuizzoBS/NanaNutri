@@ -1,19 +1,49 @@
 import { useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 
+import BananaLives from "../components/BananaLives";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
+import PhaseFailed from "../components/PhaseFailed";
+import PhaseIntro from "../components/PhaseIntro";
+import PhaseProgressBar from "../components/PhaseProgressBar";
+import PhaseResult from "../components/PhaseResult";
+import PhaseStudy from "../components/PhaseStudy";
+import QuestionCard from "../components/QuestionCard";
+import QuestionFeedback from "../components/QuestionFeedback";
 import { useAccessibility } from "../context/useAccessibility";
 import { useUser } from "../context/useUser";
-import { findLevelById, getLevelStatus } from "../data/levels";
+import { findLevelById, getLevelStatus, getNextLevel } from "../data/levels";
+
+function formatElapsedTime(startedAt, finishedAt) {
+  if (!startedAt || !finishedAt) {
+    return "0s";
+  }
+
+  const totalSeconds = Math.max(0, Math.round((finishedAt - startedAt) / 1000));
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+
+  return minutes > 0 ? `${minutes}min ${seconds}s` : `${seconds}s`;
+}
 
 export default function Level() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { styles } = useAccessibility();
-  const { user, completedLevelIds, concludeLevel } = useUser();
-  const [selectedAnswer, setSelectedAnswer] = useState(null);
-  const [finishMessage, setFinishMessage] = useState("");
+  const { completedLevelIds, concludeLevel } = useUser();
+  const [phaseState, setPhaseState] = useState("intro");
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [selectedOption, setSelectedOption] = useState("");
+  const [isCorrect, setIsCorrect] = useState(false);
+  const [correctCount, setCorrectCount] = useState(0);
+  const [wrongCount, setWrongCount] = useState(0);
+  const [lives, setLives] = useState(3);
+  const [startedAt, setStartedAt] = useState(null);
+  const [finishedAt, setFinishedAt] = useState(null);
+  const [answeredQuestions, setAnsweredQuestions] = useState([]);
+  const [score, setScore] = useState(0);
+  const [saveMessage, setSaveMessage] = useState("");
   const [saving, setSaving] = useState(false);
 
   const level = findLevelById(id);
@@ -21,6 +51,9 @@ export default function Level() {
     () => (level ? getLevelStatus(level.id, completedLevelIds) : "locked"),
     [level, completedLevelIds]
   );
+  const nextLevel = level ? getNextLevel(level.id) : null;
+  const question = level?.questions[currentQuestionIndex];
+  const elapsedTime = formatElapsedTime(startedAt, finishedAt);
 
   if (!level) {
     return (
@@ -28,7 +61,7 @@ export default function Level() {
         <Header />
         <main className="mx-auto max-w-md px-4 py-8">
           <div className={`rounded-2xl border ${styles.border} ${styles.panel} p-5`}>
-            <h1 className="text-2xl font-black">Nível não encontrado</h1>
+            <h1 className="text-2xl font-black">Fase não encontrada</h1>
             <Link className={`mt-4 inline-block font-bold ${styles.focus}`} to="/trilha">
               Voltar para a trilha
             </Link>
@@ -39,32 +72,81 @@ export default function Level() {
     );
   }
 
-  const answered = selectedAnswer !== null;
-  const correct = selectedAnswer === level.correctAnswer;
-  const completed = status === "completed";
+  function startQuestions() {
+    setPhaseState("playing");
+    setStartedAt(Date.now());
+    setFinishedAt(null);
+    setCurrentQuestionIndex(0);
+    setSelectedOption("");
+    setIsCorrect(false);
+    setCorrectCount(0);
+    setWrongCount(0);
+    setLives(3);
+    setAnsweredQuestions([]);
+    setScore(0);
+    setSaveMessage("");
+  }
 
-  async function handleConclusion() {
-    if (!answered || !user) {
+  function answerQuestion() {
+    if (!selectedOption || !question) {
       return;
     }
 
+    const answerIsCorrect = selectedOption === question.correctAnswer;
+    const nextWrongCount = answerIsCorrect ? wrongCount : wrongCount + 1;
+    const nextCorrectCount = answerIsCorrect ? correctCount + 1 : correctCount;
+    const nextLives = answerIsCorrect ? lives : lives - 1;
+
+    setIsCorrect(answerIsCorrect);
+    setCorrectCount(nextCorrectCount);
+    setWrongCount(nextWrongCount);
+    setLives(nextLives);
+    setAnsweredQuestions((current) => [
+      ...current,
+      {
+        questionId: question.id,
+        selectedOption,
+        correct: answerIsCorrect
+      }
+    ]);
+    setPhaseState("feedback");
+  }
+
+  async function finishPhase(finalCorrectCount) {
+    const finalScore = finalCorrectCount * 10;
+    setScore(finalScore);
+    setFinishedAt(Date.now());
+    setPhaseState("completed");
     setSaving(true);
-    setFinishMessage("");
+    setSaveMessage("");
 
     try {
-      const result = await concludeLevel({
+      await concludeLevel({
         nivelId: level.id,
-        pontuacao: level.score
+        pontuacao: finalScore
       });
-
-      setFinishMessage(
-        result.pontuacaoSomada > 0
-          ? `Nível concluído! Você ganhou ${result.pontuacaoSomada} pontos e liberou a próxima fase.`
-          : "Nível já concluído anteriormente. Sua pontuação foi preservada."
-      );
+    } catch {
+      setSaveMessage("Não foi possível sincronizar agora. Seu progresso local foi mantido.");
     } finally {
       setSaving(false);
     }
+  }
+
+  function continueAfterFeedback() {
+    if (lives <= 0) {
+      setFinishedAt(Date.now());
+      setPhaseState("failed");
+      return;
+    }
+
+    if (currentQuestionIndex + 1 >= level.questions.length) {
+      finishPhase(correctCount, wrongCount);
+      return;
+    }
+
+    setCurrentQuestionIndex((current) => current + 1);
+    setSelectedOption("");
+    setPhaseState("playing");
   }
 
   if (status === "locked") {
@@ -78,7 +160,7 @@ export default function Level() {
             </p>
             <h1 className="mt-3 text-2xl font-black">{level.title}</h1>
             <p className={`mt-2 ${styles.muted}`}>
-              Conclua o nível anterior para liberar esta fase.
+              Complete a fase anterior para desbloquear esta banana!
             </p>
             <button
               type="button"
@@ -99,94 +181,94 @@ export default function Level() {
       <Header />
 
       <main className="mx-auto max-w-md px-4 py-8">
-        <div className={`rounded-2xl border ${styles.border} ${styles.panel} p-5 shadow-lg`}>
-          <div className="flex flex-wrap items-center gap-2">
-            <p className={`rounded-full border px-3 py-1 text-sm font-black ${completed ? styles.completed : styles.available}`}>
-              {completed ? "✓ Concluído" : "▶ Disponível"}
-            </p>
-            <p className={`rounded-full border px-3 py-1 text-sm font-black ${styles.subtlePanel} ${styles.border}`}>
-              Nível {level.number} · {level.score} pontos
-            </p>
-          </div>
+        {phaseState === "intro" && (
+          <PhaseIntro
+            phase={level}
+            onStudy={() => setPhaseState("studying")}
+            onStart={startQuestions}
+          />
+        )}
 
-          <h1 className="mt-4 text-3xl font-black">{level.title}</h1>
-          <p className={`mt-2 ${styles.muted}`}>{level.description}</p>
+        {phaseState === "studying" && (
+          <PhaseStudy
+            phase={level}
+            onStart={startQuestions}
+            onBack={() => setPhaseState("intro")}
+          />
+        )}
 
-          <div className={`mt-6 rounded-2xl border ${styles.border} ${styles.subtlePanel} p-4`}>
-            <h2 className="font-black">Conteúdo rápido</h2>
-            <p className="mt-2 text-sm leading-relaxed">{level.content}</p>
-          </div>
-
-          <div className="mt-6">
-            <h2 className="text-lg font-black">{level.question}</h2>
-            <div className="mt-4 grid gap-3">
-              {level.alternatives.map((alternative, index) => {
-                const selected = selectedAnswer === index;
-                const showCorrect = answered && index === level.correctAnswer;
-                const showWrong = selected && !correct;
-
-                return (
-                  <button
-                    key={alternative}
-                    type="button"
-                    onClick={() => setSelectedAnswer(index)}
-                    className={`rounded-xl border px-4 py-3 text-left font-bold transition ${styles.focus} ${
-                      showCorrect
-                        ? styles.success
-                        : showWrong
-                          ? styles.danger
-                          : selected
-                            ? styles.warning
-                            : `${styles.border} ${styles.subtlePanel}`
-                    }`}
-                  >
-                    <span className="flex items-start gap-3">
-                      <span aria-hidden="true" className="font-black">
-                        {showCorrect ? "✓" : showWrong ? "!" : selected ? "●" : "○"}
-                      </span>
-                      <span>
-                        <span>{alternative}</span>
-                        {showCorrect && <span className="mt-1 block text-xs uppercase">Resposta correta</span>}
-                        {showWrong && <span className="mt-1 block text-xs uppercase">Resposta escolhida</span>}
-                      </span>
-                    </span>
-                  </button>
-                );
-              })}
+        {(phaseState === "playing" || phaseState === "feedback") && (
+          <div className="grid gap-4">
+            <div className={`rounded-2xl border ${styles.border} ${styles.panel} p-4 shadow-lg`}>
+              <div className="mb-4 flex items-center justify-between gap-3">
+                <BananaLives lives={lives} />
+                <div className={`rounded-xl border ${styles.border} ${styles.subtlePanel} px-3 py-2 text-right text-xs font-black`}>
+                  <p>Acertos: {correctCount}</p>
+                  <p>Erros: {wrongCount}</p>
+                </div>
+              </div>
+              <PhaseProgressBar
+                current={Math.min(currentQuestionIndex + 1, level.questions.length)}
+                total={level.questions.length}
+              />
             </div>
+
+            <QuestionCard
+              question={question}
+              selectedOption={selectedOption}
+              locked={phaseState === "feedback"}
+              onSelect={setSelectedOption}
+            />
+
+            {phaseState === "playing" && (
+              <button
+                type="button"
+                disabled={!selectedOption}
+                onClick={answerQuestion}
+                aria-label="Responder pergunta atual"
+                className={`rounded-xl border-b-4 py-3 font-black transition disabled:cursor-not-allowed disabled:opacity-50 ${styles.primary} ${styles.focus}`}
+              >
+                Responder
+              </button>
+            )}
+
+            {phaseState === "feedback" && (
+              <QuestionFeedback
+                isCorrect={isCorrect}
+                explanation={question.explanation}
+                lostLife={!isCorrect}
+                onContinue={continueAfterFeedback}
+              />
+            )}
           </div>
+        )}
 
-          {answered && (
-            <div className={`mt-5 rounded-xl border p-4 text-sm font-bold ${correct ? styles.success : styles.danger}`}>
-              <p>{correct ? "Resposta correta!" : "Ainda não foi dessa vez."}</p>
-              <p className="mt-2 font-normal">{level.explanation}</p>
-            </div>
-          )}
+        {phaseState === "failed" && (
+          <PhaseFailed
+            correctCount={correctCount}
+            wrongCount={wrongCount}
+            onHome={() => navigate("/trilha")}
+          />
+        )}
 
-          {finishMessage && (
-            <div className={`mt-5 rounded-xl border p-4 text-sm font-bold ${styles.primarySoft}`}>
-              {finishMessage}
-            </div>
-          )}
+        {phaseState === "completed" && (
+          <PhaseResult
+            correctCount={correctCount}
+            wrongCount={wrongCount}
+            elapsedTime={elapsedTime}
+            score={score}
+            saveMessage={saving ? "Salvando seu progresso..." : saveMessage}
+            nextLevel={nextLevel}
+            onHome={() => navigate("/trilha")}
+            onNext={() => navigate(`/nivel/${nextLevel.id}`)}
+          />
+        )}
 
-          <div className="mt-6 grid gap-3">
-            <button
-              type="button"
-              disabled={!answered || !user || saving}
-              onClick={handleConclusion}
-              className={`rounded-xl border-b-4 py-3 font-black transition hover:brightness-110 active:translate-y-1 active:border-b-2 disabled:cursor-not-allowed disabled:opacity-50 ${styles.primary} ${styles.focus}`}
-            >
-              {saving ? "Salvando..." : "Concluir nível"}
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate("/trilha")}
-              className={`rounded-xl px-5 py-3 font-black ${styles.button} ${styles.focus}`}
-            >
-              Voltar à trilha
-            </button>
-          </div>
-        </div>
+        {answeredQuestions.length > 0 && phaseState !== "completed" && phaseState !== "failed" && (
+          <p className={`mt-4 text-center text-xs ${styles.muted}`}>
+            Perguntas respondidas: {answeredQuestions.length}
+          </p>
+        )}
       </main>
 
       <Footer />

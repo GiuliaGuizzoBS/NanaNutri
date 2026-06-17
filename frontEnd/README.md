@@ -1,6 +1,6 @@
 # NanaNutri Frontend
 
-Frontend do NanaNutri, um software educacional gamificado sobre nutrição com trilha de níveis inspirada no fluxo do Duolingo.
+Frontend do NanaNutri, um software educacional gamificado sobre nutrição com trilha de fases inspirada no fluxo do Duolingo.
 
 ## Tecnologias
 
@@ -67,16 +67,35 @@ http://localhost:5173
 - `npm run lint`: executa ESLint.
 - `npm run preview`: serve o build localmente.
 
-## Fluxo implementado
+## Fases e Aprendizagem
 
-- Criação simples de usuário pelo nome.
-- Persistência do usuário no `localStorage`.
-- Trilha com 8 níveis de nutrição.
-- Desbloqueio sequencial dos níveis.
-- Página de nível com conteúdo, pergunta, alternativas e feedback.
-- Conclusão de nível integrada ao backend.
-- Atualização de pontuação e progresso.
-- Ranking/pódio com os 10 melhores usuários.
+O NanaNutri agora possui:
+
+- 3 seções de conteúdo.
+- 9 fases no total.
+- 10 perguntas por fase.
+- 90 perguntas educativas.
+
+Cada fase começa com uma introdução e um resumo educativo. O usuário pode escolher estudar o resumo completo ou começar direto as perguntas.
+
+## Bananas de Vida
+
+Cada fase começa com 3 bananas de vida.
+
+- Cada erro remove 1 banana.
+- Ao perder as 3 bananas, a fase termina em derrota.
+- A próxima fase só desbloqueia quando a fase atual é concluída.
+- Ao concluir uma fase, o app mostra acertos, erros, tempo total e pontuação.
+
+## Progresso
+
+As fases desbloqueiam em sequência global:
+
+- fase 1 libera fase 2;
+- fase 2 libera fase 3;
+- e assim por diante até a fase 9.
+
+Ao concluir uma fase, o progresso é enviado para o backend pelo endpoint atual de conclusão.
 
 ## Acessibilidade visual
 
@@ -93,4 +112,4 @@ Modos disponíveis:
 
 A escolha fica salva no `localStorage`. Quando há usuário criado e a API está disponível, a preferência também é sincronizada no backend pelo campo `temaAcessibilidade`.
 
-Os estados da trilha não dependem apenas de cor: os níveis exibem ícones, labels e textos como `Concluído`, `Disponível` e `Bloqueado`.
+Os estados da trilha não dependem apenas de cor: as fases exibem ícones, labels e textos como `Concluído`, `Disponível` e `Bloqueado`.

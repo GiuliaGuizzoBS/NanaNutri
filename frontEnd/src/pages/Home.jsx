@@ -18,40 +18,37 @@ export default function Home() {
     ...section,
     levels: section.levels.map((level) => ({
       ...level,
-      status: getLevelStatus(level.id, completedLevelIds),
-    })),
+      status: getLevelStatus(level.id, completedLevelIds)
+    }))
   }));
 
   return (
-    <div
-      className={`min-h-screen transition-colors duration-500 ${styles.page}`}
-    >
+    <div className={`min-h-screen transition-colors duration-500 ${styles.page}`}>
       <Header />
 
       <main className="mx-auto flex max-w-md flex-col items-center px-4 py-8">
-        <RankingPodium compact />
-
-        <div
-          className={`sticky top-36 z-40 mb-6 w-full rounded-2xl border ${styles.border} ${styles.panel} p-4 shadow-lg`}
-        >
+        <div className={`sticky top-36 z-40 mb-6 w-full rounded-2xl border ${styles.border} ${styles.panel} p-4 shadow-lg`}>
           <h1 className="text-2xl font-black">Trilha NanaNutri</h1>
+          <p className={`mt-1 text-sm ${styles.muted}`}>
+            São 3 seções, 9 fases e 90 perguntas para aprender nutrição brincando.
+          </p>
           <div className="mt-4">
             <ProgressBar completedLevelIds={completedLevelIds} />
           </div>
         </div>
 
+        <div className="mb-6 w-full">
+          <RankingPodium compact />
+        </div>
+
         {!apiAvailable && apiMessage && (
-          <div
-            className={`mb-6 w-full rounded-xl border p-3 text-sm font-bold ${styles.warning}`}
-          >
+          <div className={`mb-6 w-full rounded-xl border p-3 text-sm font-bold ${styles.warning}`}>
             {apiMessage}
           </div>
         )}
 
         {blockedMessage && (
-          <div
-            className={`mb-6 w-full rounded-xl border p-3 text-sm font-bold ${styles.warning}`}
-          >
+          <div className={`mb-6 w-full rounded-xl border p-3 text-sm font-bold ${styles.warning}`}>
             {blockedMessage}
           </div>
         )}
@@ -60,11 +57,10 @@ export default function Home() {
           <SectionCard
             key={section.title}
             title={section.title}
+            description={section.description}
             levels={section.levels}
-            onBlockedLevel={(level) =>
-              setBlockedMessage(
-                `O nível "${level.title}" ainda está bloqueado. Conclua o nível anterior para liberar.`,
-              )
+            onBlockedLevel={() =>
+              setBlockedMessage("Complete a fase anterior para desbloquear esta banana!")
             }
           />
         ))}

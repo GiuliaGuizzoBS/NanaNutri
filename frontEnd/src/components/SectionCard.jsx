@@ -5,7 +5,7 @@ import { useAccessibility } from "../context/useAccessibility";
 
 const stateText = {
   completed: {
-    icon: "✓",
+    icon: "✅",
     label: "Concluído",
     action: "Revisar"
   },
@@ -21,7 +21,7 @@ const stateText = {
   }
 };
 
-export default function SectionCard({ title, levels, onBlockedLevel }) {
+export default function SectionCard({ title, description, levels, onBlockedLevel }) {
   const [activeLevel, setActiveLevel] = useState(null);
   const navigate = useNavigate();
   const { styles } = useAccessibility();
@@ -39,8 +39,11 @@ export default function SectionCard({ title, levels, onBlockedLevel }) {
   }
 
   return (
-    <section className="mb-16 flex flex-col items-center">
-      <h2 className="mb-8 text-center text-xl font-bold">{title}</h2>
+    <section className="mb-16 flex w-full flex-col items-center">
+      <div className="mb-8 text-center">
+        <h2 className="text-xl font-black">{title}</h2>
+        {description && <p className={`mt-2 text-sm ${styles.muted}`}>{description}</p>}
+      </div>
 
       <div className="flex flex-col items-center gap-6">
         {levels.map((level, index) => {
@@ -51,7 +54,7 @@ export default function SectionCard({ title, levels, onBlockedLevel }) {
             <div key={level.id} className="relative flex flex-col items-center">
               <button
                 type="button"
-                aria-label={`Nível ${level.number}: ${level.title}. ${visual.label}.`}
+                aria-label={`Fase ${level.number}: ${level.title}. ${visual.label}.`}
                 onClick={() => {
                   if (disabled) {
                     onBlockedLevel(level);
@@ -71,13 +74,11 @@ export default function SectionCard({ title, levels, onBlockedLevel }) {
                   {visual.icon}
                 </span>
                 <span className="mt-1 text-xs font-black uppercase leading-none">
-                  {level.status === "completed" ? "OK" : `N${level.number}`}
+                  F{level.number}
                 </span>
               </button>
 
-              <span
-                className={`mt-2 rounded-full border px-3 py-1 text-xs font-black ${styles.subtlePanel} ${styles.border}`}
-              >
+              <span className={`mt-2 rounded-full border px-3 py-1 text-xs font-black ${styles.subtlePanel} ${styles.border}`}>
                 {visual.label}
               </span>
 
@@ -92,7 +93,7 @@ export default function SectionCard({ title, levels, onBlockedLevel }) {
               >
                 <div className={`px-4 py-3 font-bold ${styles.subtlePanel}`}>
                   <div className="flex items-center justify-between gap-3">
-                    <span>Nível {level.number}: {level.title}</span>
+                    <span>Fase {level.number}: {level.title}</span>
                     <span className="shrink-0 rounded-full border px-2 py-1 text-[11px] font-black">
                       {visual.label}
                     </span>
@@ -101,11 +102,12 @@ export default function SectionCard({ title, levels, onBlockedLevel }) {
 
                 <div className={`px-4 py-3 text-sm ${styles.panel}`}>
                   <p>{level.description}</p>
-                  <p className="mt-2 font-bold">{level.score} pontos</p>
+                  <p className="mt-2 font-bold">{level.score} pontos possíveis</p>
                   <button
                     type="button"
+                    disabled={disabled}
                     onClick={() => navigate(`/nivel/${level.id}`)}
-                    className={`mt-4 w-full rounded-xl border-b-4 px-4 py-2 font-black transition-all duration-150 hover:brightness-110 active:translate-y-1 active:border-b-2 ${styles.primary} ${styles.focus}`}
+                    className={`mt-4 w-full rounded-xl border-b-4 px-4 py-2 font-black transition-all duration-150 hover:brightness-110 active:translate-y-1 active:border-b-2 disabled:cursor-not-allowed disabled:opacity-60 ${styles.primary} ${styles.focus}`}
                   >
                     {visual.action}
                   </button>
