@@ -30,6 +30,11 @@ function formatElapsedTime(startedAt, finishedAt) {
 
 export default function Level() {
   const { id } = useParams();
+
+  return <LevelContent key={id} id={id} />;
+}
+
+function LevelContent({ id }) {
   const navigate = useNavigate();
   const { styles } = useAccessibility();
   const { completedLevelIds, concludeLevel } = useUser();

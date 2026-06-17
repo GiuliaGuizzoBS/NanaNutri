@@ -109,7 +109,7 @@ export default function SectionCard({ title, description, levels, onBlockedLevel
 
               <div
                 className={`
-                  absolute left-1/2 top-28 z-50 w-[90vw] max-w-xs -translate-x-1/2 overflow-hidden
+                  absolute left-1/2 top-28 z-30 w-[90vw] max-w-xs -translate-x-1/2 overflow-hidden
                   rounded-2xl border shadow-xl transition-all duration-300 ease-out md:left-32 md:top-1/2
                   md:w-72 md:max-w-none md:translate-x-0 md:-translate-y-1/2
                   ${activeLevel === level.id ? "scale-100 opacity-100" : "pointer-events-none scale-95 opacity-0"}

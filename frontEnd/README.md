@@ -38,13 +38,19 @@ VITE_API_URL=http://localhost:3333/api
 
 ## Rodar o backend
 
-O frontend consome a API do NanaNutri. Na pasta `backEnd`, suba o banco e o servidor:
+O frontend consome a API do NanaNutri. Use um PostgreSQL local rodando e deixe o Prisma configurar a estrutura do banco.
+
+Na pasta `backEnd`, rode:
 
 ```bash
-docker compose up -d
-npm run prisma:migrate
+npm install
+cp .env.example .env
+npx prisma migrate dev
+npx prisma generate
 npm start
 ```
+
+Se sua senha do PostgreSQL for diferente, ajuste o `DATABASE_URL` no `.env` do backend antes de rodar `npx prisma migrate dev`.
 
 Se a API estiver indisponível, o app mantém uma sessão local para testes, mas ranking e sincronização online dependem do backend.
 
