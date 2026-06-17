@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum TemaAcessibilidade {
+  light
+  dark
+  protanopia
+  deuteranopia
+  tritanopia
+  achromatopsia
+}
+
+model Usuario {
+  id                 String              @id @default(uuid())
+  nome               String              @unique
+  pontuacaoTotal     Int                 @default(0)
+  temaAcessibilidade TemaAcessibilidade  @default(dark)
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  progresso          ProgressoNivel[]
+}
+
+model ProgressoNivel {
+  id               String    @id @default(uuid())
+  usuarioId        String
+  nivelId          String
+  concluido        Boolean   @default(false)
+  pontuacaoObtida  Int       @default(0)
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  usuario          Usuario   @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@unique([usuarioId, nivelId])
+  @@index([usuarioId])
+}
