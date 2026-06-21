@@ -70,7 +70,9 @@ export default function Start() {
           ) : user ? (
             <div>
               <p className="text-sm font-black uppercase">Perfil ativo</p>
-              <h2 className="mt-2 text-2xl font-black">Olá, {user.nome}</h2>
+              <h2 className="mt-2 text-2xl font-black">
+                Olá,&nbsp; {user.nome}
+              </h2>
               <p className={`mt-1 text-sm ${styles.muted}`}>
                 Você tem {user.pontuacaoTotal || 0} pontos no NanaNutri.
               </p>

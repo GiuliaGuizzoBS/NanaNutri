@@ -4,7 +4,7 @@ export const accessibilityThemes = [
   { value: "protanopia", label: "Daltonismo: Protanopia" },
   { value: "deuteranopia", label: "Daltonismo: Deuteranopia" },
   { value: "tritanopia", label: "Daltonismo: Tritanopia" },
-  { value: "achromatopsia", label: "Alto contraste / Tons de cinza" }
+  { value: "achromatopsia", label: "Tons de cinza" },
 ];
 
 export const themeStyles = {
@@ -22,11 +22,13 @@ export const themeStyles = {
     warning: "bg-amber-100 text-amber-950 border-amber-500",
     success: "bg-emerald-100 text-emerald-950 border-emerald-500",
     danger: "bg-rose-100 text-rose-950 border-rose-500",
-    completed: "bg-emerald-600 text-white border-emerald-900 ring-2 ring-emerald-200",
+    completed:
+      "bg-emerald-600 text-white border-emerald-900 ring-2 ring-emerald-200",
     available: "bg-sky-600 text-white border-sky-900 ring-2 ring-sky-200",
     locked: "bg-zinc-500 text-white border-zinc-800 ring-2 ring-zinc-300",
     progress: "bg-emerald-600",
-    focus: "focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
+    focus:
+      "focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-sky-500",
   },
   dark: {
     page: "bg-zinc-950 text-zinc-100",
@@ -42,11 +44,13 @@ export const themeStyles = {
     warning: "bg-amber-400/20 text-amber-100 border-amber-400",
     success: "bg-emerald-400/20 text-emerald-100 border-emerald-400",
     danger: "bg-rose-400/20 text-rose-100 border-rose-400",
-    completed: "bg-emerald-500 text-zinc-950 border-emerald-800 ring-2 ring-emerald-200",
+    completed:
+      "bg-emerald-500 text-zinc-950 border-emerald-800 ring-2 ring-emerald-200",
     available: "bg-sky-500 text-zinc-950 border-sky-800 ring-2 ring-sky-200",
     locked: "bg-zinc-600 text-white border-zinc-900 ring-2 ring-zinc-300",
     progress: "bg-emerald-500",
-    focus: "focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-sky-300"
+    focus:
+      "focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-sky-300",
   },
   protanopia: {
     page: "bg-slate-950 text-slate-100",
@@ -63,10 +67,12 @@ export const themeStyles = {
     success: "bg-blue-500/20 text-blue-50 border-blue-300",
     danger: "bg-yellow-300/25 text-yellow-50 border-yellow-300",
     completed: "bg-blue-500 text-white border-blue-900 ring-2 ring-white",
-    available: "bg-cyan-500 text-slate-950 border-cyan-900 ring-2 ring-cyan-100",
+    available:
+      "bg-cyan-500 text-slate-950 border-cyan-900 ring-2 ring-cyan-100",
     locked: "bg-slate-600 text-white border-slate-950 ring-2 ring-slate-200",
     progress: "bg-blue-500",
-    focus: "focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-cyan-200"
+    focus:
+      "focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-cyan-200",
   },
   deuteranopia: {
     page: "bg-neutral-950 text-neutral-100",
@@ -83,10 +89,13 @@ export const themeStyles = {
     success: "bg-blue-500/20 text-blue-50 border-blue-300",
     danger: "bg-yellow-300/25 text-yellow-50 border-yellow-300",
     completed: "bg-blue-500 text-white border-blue-900 ring-2 ring-white",
-    available: "bg-violet-500 text-white border-violet-900 ring-2 ring-violet-100",
-    locked: "bg-neutral-600 text-white border-neutral-950 ring-2 ring-neutral-200",
+    available:
+      "bg-violet-500 text-white border-violet-900 ring-2 ring-violet-100",
+    locked:
+      "bg-neutral-600 text-white border-neutral-950 ring-2 ring-neutral-200",
     progress: "bg-blue-500",
-    focus: "focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-violet-200"
+    focus:
+      "focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-violet-200",
   },
   tritanopia: {
     page: "bg-stone-950 text-stone-100",
@@ -103,10 +112,12 @@ export const themeStyles = {
     success: "bg-rose-500/20 text-rose-50 border-rose-300",
     danger: "bg-orange-300/25 text-orange-50 border-orange-300",
     completed: "bg-rose-500 text-white border-rose-900 ring-2 ring-white",
-    available: "bg-orange-400 text-stone-950 border-orange-900 ring-2 ring-orange-100",
+    available:
+      "bg-orange-400 text-stone-950 border-orange-900 ring-2 ring-orange-100",
     locked: "bg-stone-600 text-white border-stone-950 ring-2 ring-stone-200",
     progress: "bg-rose-500",
-    focus: "focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-orange-200"
+    focus:
+      "focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-orange-200",
   },
   achromatopsia: {
     page: "bg-black text-white",
@@ -124,8 +135,10 @@ export const themeStyles = {
     danger: "bg-neutral-300 text-black border-white",
     completed: "bg-white text-black border-neutral-400 ring-2 ring-white",
     available: "bg-neutral-300 text-black border-white ring-2 ring-white",
-    locked: "bg-neutral-700 text-white border-neutral-300 ring-2 ring-neutral-100",
+    locked:
+      "bg-neutral-700 text-white border-neutral-300 ring-2 ring-neutral-100",
     progress: "bg-white",
-    focus: "focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-white"
-  }
+    focus:
+      "focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-white",
+  },
 };

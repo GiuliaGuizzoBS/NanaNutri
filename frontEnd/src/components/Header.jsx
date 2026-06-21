@@ -64,8 +64,10 @@ export default function Header() {
           <div className="min-w-0">
             <h1 className="text-lg font-black leading-tight">NanaNutri</h1>
             {user ? (
-              <p className={`mt-1 inline-flex max-w-40 rounded-full border px-2 py-0.5 text-xs font-black ${styles.primarySoft}`}>
-                <span className="shrink-0">Olá, </span>
+              <p
+                className={`mt-1 inline-flex max-w-40 rounded-full border px-2 py-0.5 text-xs font-black ${styles.primarySoft}`}
+              >
+                <span className="shrink-0">Olá,&nbsp; </span>
                 <span className="truncate">{user.nome}</span>
               </p>
             ) : (
