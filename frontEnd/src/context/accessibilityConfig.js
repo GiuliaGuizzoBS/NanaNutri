@@ -106,7 +106,7 @@ export const themeStyles = {
     subtlePanel: "bg-stone-900 text-stone-200",
     muted: "text-stone-300",
     border: "border-stone-700",
-    button: "bg-emerald-700 text-white",
+    button: "bg-rose-500 text-white",
     primary: "bg-rose-500 text-white border-rose-900",
     primarySoft: "bg-rose-500/20 text-rose-50 border-rose-300",
     accent: "bg-orange-400 text-stone-950 border-orange-900",
